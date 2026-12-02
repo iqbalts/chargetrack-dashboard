@@ -35,6 +35,11 @@ const FilterIcon = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" wi
 const Download = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>;
 const MapPin = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>;
 const Menu = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
+const Star = ({ className, filled }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+);
 
 // --- KONFIGURASI PUSAT ---
 const KATEGORI_LIST = ['Umum', 'SPBU', 'Rest Area'];
@@ -114,10 +119,7 @@ export default function App() {
   const [users, setUsers] = useState([]);
   const [locations, setLocations] = useState([]);
   
-  // FIX: Tambah akses project & maintenance default untuk tambah user
   const [newUser, setNewUser] = useState({ name: '', email: '', role: 'Viewer', password: '', accessProject: true, accessMaintenance: true });
-
-  // FIX: Tambah properti accessProject & accessMaintenance ke edit modal
   const [editUserModal, setEditUserModal] = useState({ isOpen: false, id: null, name: '', email: '', role: '', newPassword: '', accessProject: true, accessMaintenance: true });
   
   const [historyModal, setHistoryModal] = useState({ isOpen: false, location: null }); 
@@ -144,7 +146,6 @@ export default function App() {
     return new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
   };
 
-  // Reset pagination if filters/search change
   useEffect(() => {
     setCurrentPage(1);
   }, [filters, searchQuery, activeTab]);
@@ -222,7 +223,6 @@ export default function App() {
     const unsubUsers = onSnapshot(usersRef, (snapshot) => {
       if (snapshot.empty && !seededUsers) {
         seededUsers = true;
-        // Seeding user default dengan full access true
         const defaultUsers = [
           { id: '1', name: 'Admin EV', email: 'admin@cazgo.id', role: 'Admin', password: 'admin', accessProject: true, accessMaintenance: true },
           { id: '2', name: 'Budi P.', email: 'budi@cazgo.id', role: 'Editor', password: 'budi', accessProject: true, accessMaintenance: true },
@@ -251,7 +251,6 @@ export default function App() {
       localStorage.setItem('caztrack_lastActivity', Date.now().toString());
       setLoginError('');
       
-      // Redirect awal sesuai akses yang dipunya
       const startTab = user.accessProject !== false ? 'dashboard' : (user.accessMaintenance !== false ? 'maintenance-overview' : 'settings');
       setActiveTab(startTab); 
     } else {
@@ -276,6 +275,13 @@ export default function App() {
     if (progress === 0) return { text: 'Menunggu', color: 'text-slate-500', dot: 'bg-slate-500' };
     if (progress === 100) return { text: 'Beroperasi', color: 'text-green-600', dot: 'bg-green-500' };
     return { text: 'Proses', color: 'text-amber-600', dot: 'bg-amber-500' };
+  };
+
+  const handleTogglePin = async (loc) => {
+    if (!firebaseUser) return;
+    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'locations', loc.id.toString()), {
+      isPinned: !loc.isPinned
+    });
   };
 
   const handleAddUser = async (e) => {
@@ -303,7 +309,6 @@ export default function App() {
       if (editUserModal.name) updates.name = editUserModal.name;
       if (editUserModal.email) updates.email = editUserModal.email;
       if (editUserModal.role) updates.role = editUserModal.role;
-      // Nyimpen centang akses
       updates.accessProject = editUserModal.accessProject;
       updates.accessMaintenance = editUserModal.accessMaintenance;
     }
@@ -334,6 +339,7 @@ export default function App() {
     setFormDraft({
       isNew: true,
       id: Date.now().toString(), 
+      isPinned: false,
       kategori: 'Umum',
       lokasi: '', gmapsLink: '', chargers: [], pics: [], keterangan: '',
       survey: 'Belum', teknis: 'Belum', dokumen: 'Belum', pln: 'Belum', izin: 'Belum', 
@@ -602,6 +608,11 @@ export default function App() {
   const getSortedLocations = (locsArray) => {
     let sortableItems = [...locsArray];
     sortableItems.sort((a, b) => {
+      // Prioritaskan data yang di-pin paling atas
+      const pinA = a.isPinned ? 1 : 0;
+      const pinB = b.isPinned ? 1 : 0;
+      if (pinA !== pinB) return pinB - pinA;
+
       if (sortConfig.key === 'lokasi') {
         const locA = (a.lokasi || '').toString().toLowerCase();
         const locB = (b.lokasi || '').toString().toLowerCase();
@@ -678,7 +689,6 @@ export default function App() {
     );
   }
 
-  // --- NAV ITEMS INTEGRATION DENGAN MAINTENANCE MODULE (V1.7) ---
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: Activity, section: 'PROJECT MANAGEMENT', module: 'project' },
     { id: 'update', label: 'Update Progress', icon: Home, allowedRoles: ['Admin', 'Editor'], module: 'project' },
@@ -813,7 +823,6 @@ export default function App() {
                     </select>
                   </div>
                   
-                  {/* KONFIGURASI AKSES MODUL */}
                   <div className="pt-2">
                     <label className="block text-xs font-bold text-slate-600 mb-2 border-b border-slate-100 pb-1">Hak Akses Modul</label>
                     <div className="flex gap-4">
@@ -952,7 +961,6 @@ export default function App() {
                 <p className="text-xs text-slate-400">{currentUser?.role}</p>
               </div>
             </div>
-            {/* Tombol Edit Profile / Password buat semua user */}
             <button 
               onClick={() => setEditUserModal({ isOpen: true, id: currentUser.id, name: currentUser.name, email: currentUser.email, role: currentUser.role, newPassword: '', accessProject: currentUser.accessProject ?? true, accessMaintenance: currentUser.accessMaintenance ?? true })} 
               className="text-slate-400 hover:text-blue-400 transition-colors p-1" 
@@ -968,11 +976,9 @@ export default function App() {
       {/* MAIN CONTENT */}
       <main className="flex-1 flex flex-col min-h-screen lg:h-[100dvh] lg:overflow-hidden relative z-10 bg-slate-50 w-full min-w-0">
         
-        {/* Konten Placeholder untuk Tab Modul Maintenance Baru (Silakan integrasikan file .jsx teman Anda di sini) */}
         {activeTab.startsWith('maintenance-') || activeTab.startsWith('master-') ? (
           <MaintenanceModule activeTab={activeTab} db={db} appId={appId} firebaseApp={app} currentUser={currentUser} locations={locations} />
         ) : (
-          /* KONTEN EKSISTING CAZTRACK DASHBOARD */
           <div className="flex flex-col flex-1 lg:min-h-0 p-4 lg:p-8 lg:overflow-hidden">
             
             {/* HEADER DASHBOARD RESPONSIVE */}
@@ -983,25 +989,13 @@ export default function App() {
                 </button>
                 <div>
                   <h2 className="text-xl lg:text-3xl font-bold text-slate-800 leading-tight">
-                    {activeTab === 'dashboard' ? 'Dashboard Project SPKLU' : activeTab === 'update' ? 'Update Progress SPKLU' : activeTab === 'calendar' ? 'Kalender Penjadwalan' : activeTab === 'settings' ? 'Pengaturan Sistem' : ({
-                      'maintenance-overview': 'Maintenance Overview',
-                      'maintenance-ticket': 'Work Order / Maintenance Ticket',
-                      'maintenance-pm': 'Preventive Maintenance',
-                      'maintenance-corrective': 'Corrective Maintenance',
-                      'maintenance-inspection': 'Inspection & Checklist',
-                      'maintenance-history': 'Charger Maintenance History',
-                      'maintenance-charger': 'Master Charger',
-                      'maintenance-technician': 'Master Technician',
-                      'maintenance-sparepart': 'Sparepart Management',
-                      'maintenance-schedule': 'Maintenance Schedule',
-                      'maintenance-reports': 'Maintenance Reports'
-                    }[activeTab] || 'CAZGO ChargeTrack')}
+                    {activeTab === 'dashboard' ? 'Dashboard Project SPKLU' : activeTab === 'update' ? 'Update Progress SPKLU' : activeTab === 'calendar' ? 'Kalender Penjadwalan' : 'Pengaturan Sistem'}
                   </h2>
-                  <p className="text-xs lg:text-sm text-slate-500 mt-1 hidden sm:block">{activeTab.startsWith('maintenance-') ? 'Monitoring operasional, pemeliharaan, dan keandalan charger CAZGO.' : 'Pantau progres deployment titik charging station.'}</p>
+                  <p className="text-xs lg:text-sm text-slate-500 mt-1 hidden sm:block">Pantau progres deployment titik charging station.</p>
                 </div>
               </div>
               
-              {activeTab !== 'settings' && !activeTab.startsWith('maintenance-') && !formDraft && (
+              {activeTab !== 'settings' && !formDraft && (
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
                   <div className="relative w-full sm:w-auto">
                     <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" />
@@ -1038,14 +1032,15 @@ export default function App() {
                   <div className="bg-white p-3.5 md:p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between"><div><p className="text-[11px] md:text-sm font-medium text-slate-500 mb-1">Menunggu</p><p className="text-xl md:text-3xl font-bold text-slate-600">{menunggu}</p></div><div className="w-9 h-9 md:w-12 md:h-12 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 shrink-0"><Search className="w-4 h-4 md:w-5 md:h-5" /></div></div>
                 </div>
 
-                {/* TABLE CONTAINER: Diperkecil font-nya di mobile (text-[10px]) */}
+                {/* TABLE CONTAINER */}
                 <div className="flex flex-col bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden flex-1 relative w-full min-h-[450px] lg:min-h-0">
                   <div className="overflow-auto flex-1 relative w-full">
                     <table className="w-max min-w-full text-[10px] md:text-xs text-left">
                       <thead className="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider">
                         <tr>
-                          <SortHeader label="NO" sortKey="no" className="sticky left-0 z-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]" />
-                          <SortHeader label="LOKASI" sortKey="lokasi" className="sticky left-[40px] md:left-[60px] z-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100" />
+                          <th className="py-2 px-2 md:py-4 md:px-3 sticky left-0 top-0 z-50 bg-slate-50 w-[36px] md:w-[44px] min-w-[36px] md:min-w-[44px] max-w-[36px] md:max-w-[44px] text-center"></th>
+                          <SortHeader label="NO" sortKey="no" className="sticky left-[36px] md:left-[44px] z-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]" />
+                          <SortHeader label="LOKASI" sortKey="lokasi" className="sticky left-[76px] md:left-[104px] z-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100" />
                           
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">KATEGORI</th>
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">JENIS CHARGER</th>
@@ -1063,6 +1058,7 @@ export default function App() {
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">PKS</th>
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">PROSES INSTALASI</th>
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">TESTING & COMM.</th>
+                          <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">OPERASIONAL</th>
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20 min-w-[100px]">STATUS AKHIR</th>
                           <th className="py-2 px-2 md:py-4 md:px-4 sticky top-0 bg-slate-50 z-20">KETERANGAN</th>
                           
@@ -1077,8 +1073,17 @@ export default function App() {
                           
                           return (
                           <tr key={item.id} className="hover:bg-slate-50/50 group">
-                            <td className="py-2 px-2 md:py-4 md:px-4 text-slate-400 align-top font-bold sticky left-0 z-40 bg-white group-hover:bg-slate-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">{rowNumber}</td>
-                            <td className="py-2 px-2 md:py-4 md:px-4 font-bold text-slate-800 align-top sticky left-[40px] md:left-[60px] z-40 bg-white group-hover:bg-slate-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100">
+                            <td className="py-2 px-2 md:py-4 md:px-3 align-top text-center sticky left-0 z-40 bg-white group-hover:bg-slate-50 w-[36px] md:w-[44px] min-w-[36px] md:min-w-[44px] max-w-[36px] md:max-w-[44px]">
+                              <button
+                                onClick={() => handleTogglePin(item)}
+                                className="p-0.5 text-yellow-400 hover:scale-110 transition-transform"
+                                title={item.isPinned ? 'Unpin lokasi' : 'Pin lokasi ke atas'}
+                              >
+                                <Star filled={item.isPinned} className="w-4 h-4" />
+                              </button>
+                            </td>
+                            <td className="py-2 px-2 md:py-4 md:px-4 text-slate-400 align-top font-bold sticky left-[36px] md:left-[44px] z-40 bg-white group-hover:bg-slate-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">{rowNumber}</td>
+                            <td className="py-2 px-2 md:py-4 md:px-4 font-bold text-slate-800 align-top sticky left-[76px] md:left-[104px] z-40 bg-white group-hover:bg-slate-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100">
                               {item.gmapsLink ? (
                                 <a href={item.gmapsLink.startsWith('http') ? item.gmapsLink : `https://${item.gmapsLink}`} target="_blank" rel="noreferrer" className="flex items-start gap-1.5 hover:text-blue-600 transition-colors group/link">
                                   <span className="group-hover/link:underline">{item.lokasi}</span>
@@ -1103,13 +1108,13 @@ export default function App() {
                             </td>
                             <td className="py-2 px-2 md:py-4 md:px-4 align-top"><div className="flex items-center gap-2"><div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-blue-500 rounded-full" style={{ width: `${progress}%` }}></div></div><span className="font-bold text-slate-700">{progress}%</span></div></td>
                             
-                            {['survey', 'teknis', 'dokumen', 'pln', 'izin', 'vendor', 'sales', 'pks', 'instalasi', 'testing'].map(stage => (
+                            {['survey', 'teknis', 'dokumen', 'pln', 'izin', 'vendor', 'sales', 'pks', 'instalasi', 'testing', 'operasional'].map(stage => (
                                <td key={stage} className="py-2 px-2 md:py-4 md:px-4 align-top min-w-[120px] md:min-w-[140px] relative hover:z-30">
                                  {stage === 'dokumen' || stage === 'izin' ? (
                                    <ChecklistBadge status={item[stage]} checklist={stage === 'dokumen' ? item.dokumenChecklist : item.izinChecklist} type={stage} />
                                  ) : ['survey', 'teknis', 'pln', 'instalasi', 'testing'].includes(stage) ? (
                                    <MediaBadge status={item[stage]} links={item[`${stage}Links`]} folderLink={item[`${stage}FolderLink`]} title={STAGE_NAME_MAP[stage]} />
-                                 ) : ['vendor', 'sales', 'pks'].includes(stage) ? (
+                                 ) : ['vendor', 'sales', 'pks', 'operasional'].includes(stage) ? (
                                    <FolderBadge status={item[stage]} folderLink={item[`${stage}FolderLink`]} />
                                  ) : (
                                    <StatusBadge status={item[stage]} />
@@ -1128,7 +1133,7 @@ export default function App() {
                           </tr>
                         )})}
                         {filteredLocations.length === 0 && (
-                          <tr><td colSpan="21" className="py-12 text-center text-slate-500 font-medium">Pencarian atau Filter tidak menemukan hasil bray.</td></tr>
+                          <tr><td colSpan="23" className="py-12 text-center text-slate-500 font-medium">Pencarian atau Filter tidak menemukan hasil bray.</td></tr>
                         )}
                       </tbody>
                     </table>
@@ -1200,8 +1205,9 @@ export default function App() {
                          <table className="w-max min-w-full text-[10px] md:text-xs text-left">
                            <thead className="bg-slate-50 text-slate-500 font-semibold uppercase tracking-wider">
                              <tr>
-                               <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 left-0 z-50 bg-slate-50 border-b border-slate-100 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">NO</th>
-                               <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 left-[40px] md:left-[60px] z-50 bg-slate-50 border-b border-r border-slate-100 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)]">LOKASI</th>
+                               <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 left-0 z-50 bg-slate-50 border-b border-slate-100 w-[36px] md:w-[44px] min-w-[36px] md:min-w-[44px] max-w-[36px] md:max-w-[44px] text-center"></th>
+                               <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 left-[36px] md:left-[44px] z-50 bg-slate-50 border-b border-slate-100 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">NO</th>
+                               <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 left-[76px] md:left-[104px] z-50 bg-slate-50 border-b border-r border-slate-100 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)]">LOKASI</th>
                                <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 bg-slate-50 z-20 border-b border-slate-100">KATEGORI</th>
                                <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 bg-slate-50 z-20 border-b border-slate-100 min-w-[150px] md:min-w-[200px]">LINK GMAPS</th>
                                <th className="py-2 px-2 md:py-3 md:px-3 sticky top-0 bg-slate-50 z-20 border-b border-slate-100 min-w-[200px] md:min-w-[300px]">CHARGERS (JENIS, BRAND, QTY)</th>
@@ -1219,8 +1225,17 @@ export default function App() {
                                
                                return (
                                <tr key={item.id} className="group hover:bg-slate-50 align-top">
-                                 <td className="py-2 px-2 md:py-3 md:px-3 text-slate-400 align-top font-bold sticky left-0 z-40 bg-white group-hover:bg-slate-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">{rowNumber}</td>
-                                 <td className="py-2 px-2 md:py-3 md:px-3 align-top font-bold text-slate-800 sticky left-[40px] md:left-[60px] z-40 bg-white group-hover:bg-slate-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100">{item.lokasi}</td>
+                                 <td className="py-2 px-2 md:py-3 md:px-3 align-top text-center sticky left-0 z-40 bg-white group-hover:bg-slate-50 w-[36px] md:w-[44px] min-w-[36px] md:min-w-[44px] max-w-[36px] md:max-w-[44px]">
+                                   <button
+                                     onClick={() => handleTogglePin(item)}
+                                     className="p-0.5 text-yellow-400 hover:scale-110 transition-transform"
+                                     title={item.isPinned ? 'Unpin lokasi' : 'Pin lokasi ke atas'}
+                                   >
+                                     <Star filled={item.isPinned} className="w-4 h-4" />
+                                   </button>
+                                 </td>
+                                 <td className="py-2 px-2 md:py-3 md:px-3 text-slate-400 align-top font-bold sticky left-[36px] md:left-[44px] z-40 bg-white group-hover:bg-slate-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">{rowNumber}</td>
+                                 <td className="py-2 px-2 md:py-3 md:px-3 align-top font-bold text-slate-800 sticky left-[76px] md:left-[104px] z-40 bg-white group-hover:bg-slate-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100">{item.lokasi}</td>
                                  <td className="py-2 px-2 md:py-3 md:px-3 align-top">
                                    <span className={`px-2 py-1 rounded text-[9px] md:text-[10px] font-bold ${item.kategori === 'Umum' ? 'bg-blue-100 text-blue-600' : item.kategori === 'SPBU' ? 'bg-red-100 text-red-600' : 'bg-emerald-100 text-emerald-600'}`}>
                                      {item.kategori || 'Umum'}
@@ -1253,7 +1268,7 @@ export default function App() {
                                </tr>
                              )})}
                              {filteredLocations.length === 0 && (
-                               <tr><td colSpan="9" className="py-12 text-center text-slate-500 font-medium">Pencarian "{searchQuery}" tidak ditemukan bray.</td></tr>
+                               <tr><td colSpan="10" className="py-12 text-center text-slate-500 font-medium">Pencarian "{searchQuery}" tidak ditemukan bray.</td></tr>
                              )}
                            </tbody>
                          </table>
@@ -1397,7 +1412,7 @@ export default function App() {
                          <div className="lg:col-span-2">
                             <h4 className="text-sm font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2"><Check className="w-4 h-4 text-green-500"/> Update Status Pengerjaan</h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                               {['survey', 'teknis', 'dokumen', 'pln', 'izin', 'vendor', 'sales', 'pks', 'instalasi', 'testing'].map(stage => (
+                               {['survey', 'teknis', 'dokumen', 'pln', 'izin', 'vendor', 'sales', 'pks', 'instalasi', 'testing', 'operasional'].map(stage => (
                                  <div key={stage} className="bg-white border border-slate-200 rounded-lg p-4 shadow-sm hover:border-blue-200 transition-colors">
                                    <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">{STAGE_NAME_MAP[stage]}</label>
                                    <FormEditableStatus draft={formDraft} stage={stage} updateDraftField={updateDraftField} />
@@ -1470,7 +1485,6 @@ export default function App() {
                           </select>
                         </div>
                         
-                        {/* KONFIGURASI AKSES MODUL BUAT USER BARU */}
                         <div className="pt-2">
                           <label className="block text-xs font-bold text-slate-600 mb-2 border-b border-slate-100 pb-1">Hak Akses Modul</label>
                           <div className="flex gap-4">
@@ -1527,12 +1541,15 @@ export default function App() {
                            
                            const events = [];
                            filteredLocations.forEach(loc => {
-                             ['survey', 'teknis', 'dokumen', 'pln', 'izin', 'vendor', 'sales', 'pks', 'instalasi', 'testing'].forEach(stage => {
+                             ['survey', 'teknis', 'dokumen', 'pln', 'izin', 'vendor', 'sales', 'pks', 'instalasi', 'testing', 'operasional'].forEach(stage => {
                                 if (loc[stage] && loc[stage].includes(`Jadwal ${fullDateStr}`)) {
                                    events.push({ locName: loc.lokasi, stageName: stage });
                                 }
                                 if (loc[stage] && loc[stage] === `Selesai ${fullDateStr}`) {
                                    events.push({ locName: loc.lokasi, stageName: `${stage} (Selesai)` });
+                                }
+                                if (loc[stage] && loc[stage] === `Beroperasi ${fullDateStr}`) {
+                                   events.push({ locName: loc.lokasi, stageName: `${stage} (Beroperasi)` });
                                 }
                              });
                            });
@@ -1544,7 +1561,7 @@ export default function App() {
                                </span>
                                <div className="mt-1 space-y-1">
                                  {events.map((ev, idx) => (
-                                   <div key={idx} className={`border p-1 md:p-1.5 rounded text-[9px] md:text-[10px] ${ev.stageName.includes('Selesai') ? 'bg-green-50 border-green-100 text-green-700' : 'bg-blue-50 border-blue-100 text-blue-700'}`}>
+                                   <div key={idx} className={`border p-1 md:p-1.5 rounded text-[9px] md:text-[10px] ${ev.stageName.includes('Selesai') || ev.stageName.includes('Beroperasi') ? 'bg-green-50 border-green-100 text-green-700' : 'bg-blue-50 border-blue-100 text-blue-700'}`}>
                                       <div className="font-bold capitalize leading-tight">{ev.stageName}</div>
                                       <div className="text-slate-500 truncate leading-tight mt-0.5">{ev.locName}</div>
                                    </div>
@@ -1571,8 +1588,9 @@ export default function App() {
 function StatusBadge({ status }) {
   if (!status) return null;
   
-  if (status.startsWith('Selesai')) {
+  if (status.startsWith('Selesai') || status.startsWith('Beroperasi')) {
     const parts = status.split(' ');
+    const label = status.startsWith('Selesai') ? 'Selesai' : 'Beroperasi';
     if (parts.length > 1 && parts[1].match(/^\d{4}-\d{2}-\d{2}$/)) {
       const dateStr = parts[1];
       const [year, month, day] = dateStr.split('-');
@@ -1581,15 +1599,17 @@ function StatusBadge({ status }) {
       
       return (
         <div className="flex flex-col w-full text-center shadow-sm">
-          <span className="bg-green-100 text-green-700 border border-green-200 border-b-0 rounded-t py-1 font-bold">Selesai</span>
+          <span className="bg-green-100 text-green-700 border border-green-200 border-b-0 rounded-t py-1 font-bold">{label}</span>
           <span className="bg-white text-slate-600 border border-green-200 rounded-b py-1 flex items-center justify-center gap-1 font-medium whitespace-nowrap px-1 text-[11px]"><Calendar className="w-3 h-3 shrink-0" /> {displayDate}</span>
         </div>
       );
     }
-    return <span className="px-3 py-1 rounded bg-green-100 text-green-700 border border-green-200 block text-center w-full shadow-sm font-bold">Selesai</span>;
+    return <span className="px-3 py-1 rounded bg-green-100 text-green-700 border border-green-200 block text-center w-full shadow-sm font-bold">{label}</span>;
   }
   
   if (status === 'Non PLN') return <span className="px-3 py-1 rounded bg-teal-100 text-teal-700 border border-teal-200 block text-center w-full shadow-sm font-bold whitespace-nowrap">Non PLN</span>;
+  if (status === 'Belum Beroperasi') return <span className="px-3 py-1 rounded bg-slate-100 text-slate-500 border border-slate-200 block text-center w-full shadow-sm font-bold whitespace-nowrap">Belum Berop.</span>;
+  if (status === 'Tidak Beroperasi') return <span className="px-3 py-1 rounded bg-red-100 text-red-700 border border-red-200 block text-center w-full shadow-sm font-bold whitespace-nowrap">Tidak Berop.</span>;
   if (status === 'Proses') return <span className="px-3 py-1 rounded bg-amber-100 text-amber-700 border border-amber-200 block text-center w-full shadow-sm font-bold">Proses</span>;
   if (status === 'Belum') return <span className="px-3 py-1 rounded bg-slate-100 text-slate-500 border border-slate-200 block text-center w-full">Belum</span>;
   
@@ -1952,6 +1972,51 @@ function FormEditableStatus({ draft, stage, updateDraftField }) {
                  <button onClick={() => updateDraftField(linksField, [...links, ''])} className="text-[10px] md:text-xs font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full mt-2"><Plus className="w-3.5 h-3.5"/> Tambah Thumbnail File</button>
                </div>
             </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (stage === 'operasional') {
+    const folderField = stage + 'FolderLink';
+    const folderLink = draft[folderField] || '';
+    const isBeroperasi = draft[stage]?.startsWith('Beroperasi');
+
+    return (
+      <div className="flex flex-col gap-2 w-full">
+        <select 
+          value={isBeroperasi ? 'Beroperasi' : draft[stage] || 'Belum Beroperasi'} 
+          onChange={(e) => {
+            const val = e.target.value;
+            updateDraftField(stage, val === 'Beroperasi' ? 'Beroperasi ' : val);
+          }} 
+          className="w-full p-2 border border-slate-300 rounded focus:ring-1 focus:ring-blue-500 outline-none text-slate-700 text-[11px] md:text-xs font-bold bg-white"
+        >
+          <option value="Belum Beroperasi">Belum Beroperasi</option>
+          <option value="Beroperasi">Beroperasi</option>
+          <option value="Tidak Beroperasi">Tidak Beroperasi</option>
+        </select>
+
+        {isBeroperasi && (
+          <input 
+            type="date" 
+            value={draft[stage].replace('Beroperasi ', '')} 
+            onChange={(e) => updateDraftField(stage, `Beroperasi ${e.target.value}`)} 
+            className="w-full p-2 border border-slate-300 rounded text-slate-700 text-[11px] md:text-xs font-bold bg-white" 
+          />
+        )}
+
+        {(draft[stage]?.startsWith('Beroperasi') || draft[stage]?.startsWith('Tidak Beroperasi')) && (
+          <div className="flex flex-col gap-2 mt-2 p-2.5 md:p-3 bg-slate-50 border border-slate-200 rounded text-[11px] md:text-xs">
+             <span className="font-bold text-slate-700 flex items-center gap-1.5"><Folder className="w-3.5 h-3.5 text-blue-500"/> Link BAST (GDrive)</span>
+             <input 
+               type="text" 
+               value={folderLink} 
+               onChange={(e) => updateDraftField(folderField, e.target.value)} 
+               className="w-full p-2 border border-slate-200 rounded outline-none focus:border-blue-500 text-[10px] md:text-xs bg-white mt-1" 
+               placeholder="Link folder/file Google Drive..." 
+             />
           </div>
         )}
       </div>
