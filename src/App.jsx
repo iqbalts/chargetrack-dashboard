@@ -141,6 +141,7 @@ export default function App() {
   const [itemsPerPage, setItemsPerPage] = useState(10); 
 
   const activeFilterCount = Object.values(filters).reduce((acc, curr) => acc + curr.length, 0);
+  const canPinLocations = ['Admin', 'Editor'].includes(currentUser?.role);
 
   const getFormattedTime = () => {
     return new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
@@ -278,7 +279,7 @@ export default function App() {
   };
 
   const handleTogglePin = async (loc) => {
-    if (!firebaseUser) return;
+    if (!firebaseUser || !['Admin', 'Editor'].includes(currentUser?.role)) return;
     await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'locations', loc.id.toString()), {
       isPinned: !loc.isPinned
     });
@@ -608,7 +609,6 @@ export default function App() {
   const getSortedLocations = (locsArray) => {
     let sortableItems = [...locsArray];
     sortableItems.sort((a, b) => {
-      // Prioritaskan data yang di-pin paling atas
       const pinA = a.isPinned ? 1 : 0;
       const pinB = b.isPinned ? 1 : 0;
       if (pinA !== pinB) return pinB - pinA;
@@ -1074,13 +1074,22 @@ export default function App() {
                           return (
                           <tr key={item.id} className="hover:bg-slate-50/50 group">
                             <td className="py-2 px-2 md:py-4 md:px-3 align-top text-center sticky left-0 z-40 bg-white group-hover:bg-slate-50 w-[36px] md:w-[44px] min-w-[36px] md:min-w-[44px] max-w-[36px] md:max-w-[44px]">
-                              <button
-                                onClick={() => handleTogglePin(item)}
-                                className="p-0.5 text-yellow-400 hover:scale-110 transition-transform"
-                                title={item.isPinned ? 'Unpin lokasi' : 'Pin lokasi ke atas'}
-                              >
-                                <Star filled={item.isPinned} className="w-4 h-4" />
-                              </button>
+                              {canPinLocations ? (
+                                <button
+                                  onClick={() => handleTogglePin(item)}
+                                  className="p-0.5 text-yellow-400 hover:scale-110 transition-transform cursor-pointer"
+                                  title={item.isPinned ? 'Unpin lokasi' : 'Pin lokasi ke atas'}
+                                >
+                                  <Star filled={item.isPinned} className="w-4 h-4" />
+                                </button>
+                              ) : (
+                                <span
+                                  className="inline-block p-0.5 text-yellow-400 cursor-default"
+                                  title={item.isPinned ? 'Lokasi di-pin' : 'Hanya Admin & Editor yang dapat mengubah pin'}
+                                >
+                                  <Star filled={item.isPinned} className="w-4 h-4" />
+                                </span>
+                              )}
                             </td>
                             <td className="py-2 px-2 md:py-4 md:px-4 text-slate-400 align-top font-bold sticky left-[36px] md:left-[44px] z-40 bg-white group-hover:bg-slate-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">{rowNumber}</td>
                             <td className="py-2 px-2 md:py-4 md:px-4 font-bold text-slate-800 align-top sticky left-[76px] md:left-[104px] z-40 bg-white group-hover:bg-slate-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100">
@@ -1226,13 +1235,22 @@ export default function App() {
                                return (
                                <tr key={item.id} className="group hover:bg-slate-50 align-top">
                                  <td className="py-2 px-2 md:py-3 md:px-3 align-top text-center sticky left-0 z-40 bg-white group-hover:bg-slate-50 w-[36px] md:w-[44px] min-w-[36px] md:min-w-[44px] max-w-[36px] md:max-w-[44px]">
-                                   <button
-                                     onClick={() => handleTogglePin(item)}
-                                     className="p-0.5 text-yellow-400 hover:scale-110 transition-transform"
-                                     title={item.isPinned ? 'Unpin lokasi' : 'Pin lokasi ke atas'}
-                                   >
-                                     <Star filled={item.isPinned} className="w-4 h-4" />
-                                   </button>
+                                   {canPinLocations ? (
+                                     <button
+                                       onClick={() => handleTogglePin(item)}
+                                       className="p-0.5 text-yellow-400 hover:scale-110 transition-transform cursor-pointer"
+                                       title={item.isPinned ? 'Unpin lokasi' : 'Pin lokasi ke atas'}
+                                     >
+                                       <Star filled={item.isPinned} className="w-4 h-4" />
+                                     </button>
+                                   ) : (
+                                     <span
+                                       className="inline-block p-0.5 text-yellow-400 cursor-default"
+                                       title={item.isPinned ? 'Lokasi di-pin' : 'Hanya Admin & Editor yang dapat mengubah pin'}
+                                     >
+                                       <Star filled={item.isPinned} className="w-4 h-4" />
+                                     </span>
+                                   )}
                                  </td>
                                  <td className="py-2 px-2 md:py-3 md:px-3 text-slate-400 align-top font-bold sticky left-[36px] md:left-[44px] z-40 bg-white group-hover:bg-slate-50 w-[40px] md:w-[60px] min-w-[40px] md:min-w-[60px] max-w-[40px] md:max-w-[60px]">{rowNumber}</td>
                                  <td className="py-2 px-2 md:py-3 md:px-3 align-top font-bold text-slate-800 sticky left-[76px] md:left-[104px] z-40 bg-white group-hover:bg-slate-50 min-w-[140px] max-w-[140px] md:min-w-[250px] md:max-w-[250px] shadow-[8px_0_10px_-5px_rgba(0,0,0,0.05)] border-r border-slate-100">{item.lokasi}</td>
