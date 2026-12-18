@@ -33,11 +33,142 @@ const Folder = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width=
 const Save = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>;
 const FilterIcon = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>;
 const Download = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>;
-const MapPin = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>;
 const Menu = ({ className }) => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
+const LayoutGrid = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+    <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+    <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+    <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+  </svg>
+);
 const Star = ({ className, filled }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+  </svg>
+);
+
+// --- Ilustrasi Kartu Ruang Kerja ---
+const ProjectIllustration = () => (
+  <svg viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full max-w-[300px] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+    {/* Isometric Blueprint Base */}
+    <path d="M180 185L72 128L180 71L288 128L180 185Z" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+    <path d="M180 175L92 128L180 81L268 128L180 175Z" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="4 3" />
+    {/* Blueprint Grid Lines */}
+    <path d="M126 110L214 157M150 97L238 144M138 153L226 106M162 166L250 119" stroke="#BFDBFE" strokeWidth="1.2" />
+    {/* EV Charging Pedestals */}
+    {/* Pedestal 1 */}
+    <g>
+      <path d="M106 116V68L124 58V106L106 116Z" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M96 110V62L106 68V116L96 110Z" fill="#DBEAFE" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M96 62L114 52L124 58L106 68L96 62Z" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <rect x="110" y="70" width="10" height="14" rx="2" fill="#2563EB" transform="skewY(-28) translate(0, 56)" />
+      <path d="M116 88L112 94H116L113 101" stroke="#2563EB" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+    {/* Pedestal 2 */}
+    <g>
+      <path d="M142 98V50L160 40V88L142 98Z" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M132 92V44L142 50V98L132 92Z" fill="#DBEAFE" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M132 44L150 34L160 40L142 50L132 44Z" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M152 70L148 76H152L149 83" stroke="#2563EB" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+    {/* Floating EV Map Pin */}
+    <g className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+      <path d="M84 48C84 36.954 92.954 28 104 28C115.046 28 124 36.954 124 48C124 62 104 78 104 78C104 78 84 62 84 48Z" fill="#2563EB" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <circle cx="104" cy="48" r="11" fill="#FFFFFF" />
+      <text x="104" y="52" textAnchor="middle" fill="#1E3A8A" fontSize="10" fontWeight="800" fontFamily="sans-serif">EV</text>
+    </g>
+    {/* Progress Chart Screen */}
+    <g className="transition-transform duration-500 ease-out group-hover:translate-x-1">
+      <path d="M210 92V32L284 72V132L210 92Z" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M216 86V42L278 75V119L216 86Z" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="1.2" />
+      {/* Chart Bars */}
+      <path d="M226 88V72L236 77V93L226 88Z" fill="#93C5FD" />
+      <path d="M241 96V68L251 73V101L241 96Z" fill="#60A5FA" />
+      <path d="M256 104V62L266 67V109L256 104Z" fill="#2563EB" />
+      {/* Trend Line */}
+      <path d="M226 68L244 65L254 58L270 54" stroke="#1D4ED8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M263 51L270 54L266 61" stroke="#1D4ED8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+    {/* Milestone Flags */}
+    <g>
+      <path d="M222 162V136" stroke="#1E3A8A" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M222 136L238 144L222 152V136Z" fill="#3B82F6" stroke="#1E3A8A" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M246 150V124" stroke="#1E3A8A" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M246 124L262 132L246 140V124Z" fill="#60A5FA" stroke="#1E3A8A" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M270 138V112" stroke="#1E3A8A" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M270 112L286 120L270 128V112Z" fill="#2563EB" stroke="#1E3A8A" strokeWidth="1.5" strokeLinejoin="round" />
+    </g>
+    {/* Small Tablet Device */}
+    <path d="M138 176L114 163L130 154L154 167L138 176Z" fill="#DBEAFE" stroke="#1E3A8A" strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M135 162L131 166H135L132 170" stroke="#1E40AF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const MaintenanceIllustration = () => (
+  <svg viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full max-w-[300px] transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1">
+    {/* Ground Soft Shadow */}
+    <ellipse cx="182" cy="170" rx="108" ry="18" fill="#D1FAE5" />
+    {/* Central Charger Station */}
+    <g>
+      <path d="M174 166L150 153L182 136L206 149L174 166Z" fill="#A7F3D0" stroke="#064E3B" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M176 154V48L208 32V138L176 154Z" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M148 139V33L176 48V154L148 139Z" fill="#ECFDF5" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M148 33L180 17L208 32L176 48L148 33Z" fill="#10B981" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      {/* Screen */}
+      <path d="M154 54L170 62V84L154 76V54Z" fill="#10B981" stroke="#064E3B" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="162" cy="96" r="6" fill="#D1FAE5" stroke="#064E3B" strokeWidth="1.5" />
+      {/* Lightning Icon */}
+      <path d="M164 112L157 121H163L159 130L168 119H162L164 112Z" fill="#10B981" />
+      {/* Cable */}
+      <path d="M208 82C228 84 226 124 208 128" stroke="#064E3B" strokeWidth="3.2" strokeLinecap="round" fill="none" />
+      <path d="M204 68L216 62V84L204 90V68Z" fill="#34D399" stroke="#064E3B" strokeWidth="1.5" strokeLinejoin="round" />
+    </g>
+    {/* Toolbox Left */}
+    <g>
+      <path d="M108 148L78 132V104L108 120V148Z" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M108 148L134 134V106L108 120V148Z" fill="#A7F3D0" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M78 104L104 90L134 106L108 120L78 104Z" fill="#D1FAE5" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M96 98C96 90 112 88 116 96" stroke="#064E3B" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+      <rect x="92" y="114" width="6" height="8" rx="1" fill="#059669" transform="skewY(28) translate(0, -48)" />
+    </g>
+    {/* Crossed Wrench & Screwdriver */}
+    <g className="transition-transform duration-500 ease-out group-hover:-rotate-6 origin-[106px_64px]">
+      <path d="M90 80L122 48" stroke="#064E3B" strokeWidth="5" strokeLinecap="round" />
+      <path d="M90 80L122 48" stroke="#10B981" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M124 80L94 50" stroke="#064E3B" strokeWidth="5" strokeLinecap="round" />
+      <path d="M124 80L94 50" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="91" cy="47" r="7" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1.8" />
+      <circle cx="90" cy="46" r="2.5" fill="#ECFDF5" />
+    </g>
+    {/* Gauge Panel */}
+    <g>
+      <rect x="66" y="148" width="58" height="26" rx="5" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1.6" />
+      <path d="M74 166A6 6 0 0 1 86 166" stroke="#10B981" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M80 166L83 160" stroke="#064E3B" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M89 166A6 6 0 0 1 101 166" stroke="#34D399" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M95 166L92 160" stroke="#064E3B" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M104 166A6 6 0 0 1 116 166" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M110 166L113 161" stroke="#064E3B" strokeWidth="1.6" strokeLinecap="round" />
+    </g>
+    {/* Inspection Clipboard Right */}
+    <g className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:translate-x-1">
+      <rect x="234" y="34" width="54" height="72" rx="6" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1.8" />
+      <rect x="249" y="28" width="24" height="11" rx="3" fill="#10B981" stroke="#064E3B" strokeWidth="1.6" />
+      <path d="M244 54L247 57L252 51" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="257" y1="54" x2="278" y2="54" stroke="#A7F3D0" strokeWidth="3" strokeLinecap="round" />
+      <path d="M244 70L247 73L252 67" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="257" y1="70" x2="278" y2="70" stroke="#A7F3D0" strokeWidth="3" strokeLinecap="round" />
+      <path d="M244 86L247 89L252 83" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="257" y1="86" x2="278" y2="86" stroke="#A7F3D0" strokeWidth="3" strokeLinecap="round" />
+    </g>
+    {/* Sparepart Box */}
+    <g>
+      <path d="M248 164L224 151V128L248 141V164Z" fill="#FFFFFF" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M248 164L276 149V126L248 141V164Z" fill="#D1FAE5" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M224 128L252 113L276 126L248 141L224 128Z" fill="#A7F3D0" stroke="#064E3B" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M236 121L264 136" stroke="#064E3B" strokeWidth="1.5" strokeDasharray="3 2" />
+    </g>
   </svg>
 );
 
@@ -112,6 +243,7 @@ export default function App() {
   const [firebaseUser, setFirebaseUser] = useState(null);
   const [isFirebaseLoaded, setIsFirebaseLoaded] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
+  const [selectedWorkspace, setSelectedWorkspace] = useState(null); // null | 'project' | 'maintenance' | 'system'
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
   const [loginError, setLoginError] = useState('');
 
@@ -142,9 +274,33 @@ export default function App() {
 
   const activeFilterCount = Object.values(filters).reduce((acc, curr) => acc + curr.length, 0);
   const canPinLocations = ['Admin', 'Editor'].includes(currentUser?.role);
+  const hasProjectAccess = currentUser ? currentUser.accessProject !== false : false;
+  const hasMaintenanceAccess = currentUser ? currentUser.accessMaintenance !== false : false;
+  const canSwitchWorkspace = hasProjectAccess && hasMaintenanceAccess;
 
   const getFormattedTime = () => {
     return new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  };
+
+  const handleSelectWorkspace = (workspace) => {
+    setFormDraft(null);
+    setIsMobileMenuOpen(false);
+    setSelectedWorkspace(workspace);
+    localStorage.setItem('caztrack_workspace', workspace);
+    if (workspace === 'project') {
+      setActiveTab('dashboard');
+    } else if (workspace === 'maintenance') {
+      setActiveTab('maintenance-overview');
+    } else if (workspace === 'system') {
+      setActiveTab('settings');
+    }
+  };
+
+  const handleBackToWorkspaceSelector = () => {
+    setFormDraft(null);
+    setIsMobileMenuOpen(false);
+    setSelectedWorkspace(null);
+    localStorage.removeItem('caztrack_workspace');
   };
 
   useEffect(() => {
@@ -152,8 +308,31 @@ export default function App() {
   }, [filters, searchQuery, activeTab]);
 
   useEffect(() => {
+    if (!currentUser) return;
+    if (hasProjectAccess && !hasMaintenanceAccess && selectedWorkspace !== 'project' && selectedWorkspace !== 'system') {
+      setSelectedWorkspace('project');
+      setActiveTab('dashboard');
+      localStorage.setItem('caztrack_workspace', 'project');
+    } else if (!hasProjectAccess && hasMaintenanceAccess && selectedWorkspace !== 'maintenance' && selectedWorkspace !== 'system') {
+      setSelectedWorkspace('maintenance');
+      setActiveTab('maintenance-overview');
+      localStorage.setItem('caztrack_workspace', 'maintenance');
+    } else if (!hasProjectAccess && !hasMaintenanceAccess && currentUser.role === 'Admin' && selectedWorkspace !== 'system') {
+      setSelectedWorkspace('system');
+      setActiveTab('settings');
+      localStorage.setItem('caztrack_workspace', 'system');
+    }
+  }, [currentUser, hasProjectAccess, hasMaintenanceAccess, selectedWorkspace]);
+
+  useEffect(() => {
     const handleMaintenanceNavigation = (event) => {
-      if (event.detail) setActiveTab(event.detail);
+      if (event.detail) {
+        setActiveTab(event.detail);
+        if (event.detail.startsWith('maintenance-')) {
+          setSelectedWorkspace('maintenance');
+          localStorage.setItem('caztrack_workspace', 'maintenance');
+        }
+      }
     };
     window.addEventListener('chargetrack-maintenance-nav', handleMaintenanceNavigation);
     return () => window.removeEventListener('chargetrack-maintenance-nav', handleMaintenanceNavigation);
@@ -166,11 +345,36 @@ export default function App() {
 
     if (storedUser && lastActivity) {
       if (Date.now() - parseInt(lastActivity) < INACTIVITY_LIMIT) {
-        setCurrentUser(JSON.parse(storedUser));
+        const parsedUser = JSON.parse(storedUser);
+        const canProj = parsedUser.accessProject !== false;
+        const canMaint = parsedUser.accessMaintenance !== false;
+        const savedWorkspace = localStorage.getItem('caztrack_workspace');
+
+        setCurrentUser(parsedUser);
         localStorage.setItem('caztrack_lastActivity', Date.now().toString());
+
+        if (canProj && !canMaint) {
+          setSelectedWorkspace('project');
+          setActiveTab('dashboard');
+        } else if (!canProj && canMaint) {
+          setSelectedWorkspace('maintenance');
+          setActiveTab('maintenance-overview');
+        } else if (savedWorkspace === 'project' && canProj) {
+          setSelectedWorkspace('project');
+          setActiveTab('dashboard');
+        } else if (savedWorkspace === 'maintenance' && canMaint) {
+          setSelectedWorkspace('maintenance');
+          setActiveTab('maintenance-overview');
+        } else if (savedWorkspace === 'system' && parsedUser.role === 'Admin') {
+          setSelectedWorkspace('system');
+          setActiveTab('settings');
+        } else {
+          setSelectedWorkspace(null);
+        }
       } else {
         localStorage.removeItem('caztrack_user');
         localStorage.removeItem('caztrack_lastActivity');
+        localStorage.removeItem('caztrack_workspace');
       }
     }
 
@@ -192,8 +396,10 @@ export default function App() {
       const currentLastActivity = localStorage.getItem('caztrack_lastActivity');
       if (currentLastActivity && (Date.now() - parseInt(currentLastActivity) >= INACTIVITY_LIMIT)) {
         setCurrentUser(null);
+        setSelectedWorkspace(null);
         localStorage.removeItem('caztrack_user');
         localStorage.removeItem('caztrack_lastActivity');
+        localStorage.removeItem('caztrack_workspace');
       }
     }, 60000);
 
@@ -251,9 +457,29 @@ export default function App() {
       localStorage.setItem('caztrack_user', JSON.stringify(user));
       localStorage.setItem('caztrack_lastActivity', Date.now().toString());
       setLoginError('');
-      
-      const startTab = user.accessProject !== false ? 'dashboard' : (user.accessMaintenance !== false ? 'maintenance-overview' : 'settings');
-      setActiveTab(startTab); 
+
+      const canProj = user.accessProject !== false;
+      const canMaint = user.accessMaintenance !== false;
+
+      if (canProj && canMaint) {
+        setSelectedWorkspace(null);
+        localStorage.removeItem('caztrack_workspace');
+      } else if (canProj) {
+        setSelectedWorkspace('project');
+        setActiveTab('dashboard');
+        localStorage.setItem('caztrack_workspace', 'project');
+      } else if (canMaint) {
+        setSelectedWorkspace('maintenance');
+        setActiveTab('maintenance-overview');
+        localStorage.setItem('caztrack_workspace', 'maintenance');
+      } else if (user.role === 'Admin') {
+        setSelectedWorkspace('system');
+        setActiveTab('settings');
+        localStorage.setItem('caztrack_workspace', 'system');
+      } else {
+        setSelectedWorkspace(null);
+        localStorage.removeItem('caztrack_workspace');
+      }
     } else {
       setLoginError('Email atau password salah!');
     }
@@ -261,9 +487,12 @@ export default function App() {
 
   const handleLogout = () => {
     setCurrentUser(null);
+    setSelectedWorkspace(null);
+    setFormDraft(null);
     setLoginForm({ email: '', password: '' });
     localStorage.removeItem('caztrack_user');
     localStorage.removeItem('caztrack_lastActivity');
+    localStorage.removeItem('caztrack_workspace');
   };
 
   const calculateProgress = (loc) => {
@@ -324,6 +553,18 @@ export default function App() {
         const updatedUser = { ...currentUser, ...updates };
         setCurrentUser(updatedUser);
         localStorage.setItem('caztrack_user', JSON.stringify(updatedUser));
+
+        const stillProj = updatedUser.accessProject !== false;
+        const stillMaint = updatedUser.accessMaintenance !== false;
+        if (selectedWorkspace === 'project' && !stillProj) {
+          if (stillMaint) handleSelectWorkspace('maintenance');
+          else if (updatedUser.role === 'Admin') handleSelectWorkspace('system');
+          else handleBackToWorkspaceSelector();
+        } else if (selectedWorkspace === 'maintenance' && !stillMaint) {
+          if (stillProj) handleSelectWorkspace('project');
+          else if (updatedUser.role === 'Admin') handleSelectWorkspace('system');
+          else handleBackToWorkspaceSelector();
+        }
       }
     }
     
@@ -682,9 +923,192 @@ export default function App() {
                 <input type="password" value={loginForm.password} onChange={e => setLoginForm({...loginForm, password: e.target.value})} className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" required />
               </div>
             </div>
-            <button type="submit" className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors mt-2">Masuk</button>
+            <button type="submit" className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors mt-2 cursor-pointer">Masuk</button>
           </form>
         </div>
+      </div>
+    );
+  }
+
+  // Shared Edit User / Password Modal
+  const editUserModalElement = editUserModal.isOpen && (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+      <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md">
+        <h3 className="text-lg font-bold text-slate-800 mb-4">{currentUser.role === 'Admin' ? 'Edit Data Pengguna' : 'Ganti Password'}</h3>
+        
+        <form onSubmit={handleUpdateUser} className="space-y-4">
+          {currentUser.role === 'Admin' && (
+            <>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
+                <input type="text" value={editUserModal.name} onChange={e => setEditUserModal({...editUserModal, name: e.target.value})} className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">Email</label>
+                <input type="email" value={editUserModal.email} onChange={e => setEditUserModal({...editUserModal, email: e.target.value})} className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-600 mb-1">Role</label>
+                <select value={editUserModal.role} onChange={e => setEditUserModal({...editUserModal, role: e.target.value})} className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                  <option value="Admin">Admin</option>
+                  <option value="Editor">Editor</option>
+                  <option value="Viewer">Viewer</option>
+                </select>
+              </div>
+              
+              <div className="pt-2">
+                <label className="block text-xs font-bold text-slate-600 mb-2 border-b border-slate-100 pb-1">Hak Akses Modul</label>
+                <div className="flex gap-4">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                    <input type="checkbox" checked={editUserModal.accessProject ?? true} onChange={e => setEditUserModal({...editUserModal, accessProject: e.target.checked})} className="accent-blue-600 w-3.5 h-3.5" />
+                    Project Mgt
+                  </label>
+                  <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                    <input type="checkbox" checked={editUserModal.accessMaintenance ?? true} onChange={e => setEditUserModal({...editUserModal, accessMaintenance: e.target.checked})} className="accent-blue-600 w-3.5 h-3.5" />
+                    Maintenance
+                  </label>
+                </div>
+              </div>
+            </>
+          )}
+          
+          <div>
+            <label className="block text-xs font-bold text-slate-600 mb-1">
+              {currentUser.role === 'Admin' ? 'Password Baru (Kosongkan jika tidak diubah)' : 'Password Baru'}
+            </label>
+            <input 
+              type="password" 
+              value={editUserModal.newPassword} 
+              onChange={e => setEditUserModal({...editUserModal, newPassword: e.target.value})} 
+              className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" 
+              placeholder="Masukkan password baru..." 
+              required={currentUser.role !== 'Admin'} 
+            />
+          </div>
+          
+          <div className="flex justify-end gap-3 mt-6 pt-2 border-t border-slate-100">
+            <button type="button" onClick={() => setEditUserModal({ isOpen: false, id: null, name: '', email: '', role: '', newPassword: '', accessProject: true, accessMaintenance: true })} className="px-4 py-2 text-slate-500 font-medium hover:bg-slate-100 rounded-lg cursor-pointer">Batal</button>
+            <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 cursor-pointer">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+
+  // --- HALAMAN PILIH RUANG KERJA (muncul hanya jika punya 2 akses atau belum punya akses sama sekali) ---
+  if (selectedWorkspace === null && (canSwitchWorkspace || (!hasProjectAccess && !hasMaintenanceAccess))) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col font-sans relative">
+        {editUserModalElement}
+
+        {/* Top Dark Header Bar */}
+        <header className="bg-[#111827] text-white shadow-lg px-4 sm:px-8 py-4 shrink-0">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-wider text-green-400">CAZ<span className="text-white">TRACK</span></h1>
+            <div className="flex items-center gap-3 sm:gap-5">
+              {currentUser.role === 'Admin' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectWorkspace('system')}
+                    className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-xs sm:text-sm font-medium cursor-pointer"
+                    title="Pengaturan Sistem"
+                  >
+                    <Settings className="w-4 h-4 shrink-0" />
+                    <span className="hidden sm:inline">Pengaturan</span>
+                  </button>
+                  <div className="hidden sm:block h-6 w-px bg-slate-700"></div>
+                </>
+              )}
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-sm shrink-0">
+                  {currentUser?.name.charAt(0)}
+                </div>
+                <div className="hidden sm:block text-left leading-tight">
+                  <p className="text-sm font-semibold text-white truncate max-w-[140px]">{currentUser?.name}</p>
+                  <p className="text-[11px] text-slate-400">{currentUser?.role}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEditUserModal({ isOpen: true, id: currentUser.id, name: currentUser.name, email: currentUser.email, role: currentUser.role, newPassword: '', accessProject: currentUser.accessProject ?? true, accessMaintenance: currentUser.accessMaintenance ?? true })}
+                  className="text-slate-400 hover:text-blue-400 transition-colors p-1 cursor-pointer"
+                  title={currentUser.role === 'Admin' ? 'Edit Profil' : 'Ganti Password'}
+                >
+                  <Edit2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="h-6 w-px bg-slate-700"></div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 sm:gap-2 text-red-400 hover:text-red-300 transition-colors text-xs sm:text-sm font-medium cursor-pointer"
+              >
+                <LogOut className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Keluar</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Selector Area */}
+        <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">Pilih Ruang Kerja</h2>
+            <p className="text-sm sm:text-base text-slate-500 mt-2">Silakan pilih modul yang ingin Anda akses.</p>
+          </div>
+
+          {canSwitchWorkspace ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 w-full max-w-4xl">
+              {/* Card 1: Project Management */}
+              <button
+                type="button"
+                onClick={() => handleSelectWorkspace('project')}
+                className="group relative bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-center flex flex-col items-center cursor-pointer overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/15 hover:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-500/20 active:scale-[0.985]"
+              >
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 via-blue-600 to-sky-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="w-full h-48 sm:h-56 rounded-xl bg-gradient-to-br from-blue-50 via-sky-50/70 to-indigo-50/60 flex items-center justify-center overflow-hidden p-4 transition-colors duration-300 group-hover:from-blue-50 group-hover:to-blue-100/80">
+                  <ProjectIllustration />
+                </div>
+                <h3 className="mt-6 text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-300">
+                  Project Management
+                </h3>
+                <p className="mt-2 pb-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xs">
+                  Pantau progres deployment, perizinan, dan instalasi titik SPKLU.
+                </p>
+              </button>
+
+              {/* Card 2: Maintenance Management */}
+              <button
+                type="button"
+                onClick={() => handleSelectWorkspace('maintenance')}
+                className="group relative bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-center flex flex-col items-center cursor-pointer overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-emerald-500/15 hover:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 active:scale-[0.985]"
+              >
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-green-500 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="w-full h-48 sm:h-56 rounded-xl bg-gradient-to-br from-emerald-50 via-green-50/70 to-teal-50/60 flex items-center justify-center overflow-hidden p-4 transition-colors duration-300 group-hover:from-emerald-50 group-hover:to-emerald-100/80">
+                  <MaintenanceIllustration />
+                </div>
+                <h3 className="mt-6 text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+                  Maintenance Management
+                </h3>
+                <p className="mt-2 pb-2 text-xs sm:text-sm text-slate-500 leading-relaxed max-w-xs">
+                  Kelola jadwal perawatan, tiket gangguan, inspeksi, dan stok sparepart.
+                </p>
+              </button>
+            </div>
+          ) : (
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 max-w-md text-center">
+              <Lock className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+              <h3 className="text-lg font-bold text-slate-800">Belum Ada Akses Modul</h3>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                Akun Anda belum diberi akses ke Project Management maupun Maintenance Management. Silakan hubungi Admin.
+              </p>
+            </div>
+          )}
+        </main>
+
+        <footer className="py-5 text-center text-xs text-slate-400 shrink-0">
+          CAZTRACK • Sistem Monitoring SPKLU
+        </footer>
       </div>
     );
   }
@@ -698,6 +1122,22 @@ export default function App() {
     { id: 'maintenance-reports', label: 'Maintenance Reports', icon: BarChart3, module: 'maintenance' },
     { id: 'settings', label: 'Pengaturan', icon: Settings, allowedRoles: ['Admin'], section: 'SYSTEM', module: 'system' },
   ];
+
+  const visibleNavItems = navItems.filter(i => {
+    if (i.allowedRoles && !i.allowedRoles.includes(currentUser.role)) return false;
+    if (selectedWorkspace === 'project') {
+      if (i.module === 'maintenance') return false;
+      if (i.module === 'project' && !hasProjectAccess) return false;
+    } else if (selectedWorkspace === 'maintenance') {
+      if (i.module === 'project') return false;
+      if (i.module === 'maintenance' && !hasMaintenanceAccess) return false;
+    } else if (selectedWorkspace === 'system') {
+      if (i.module !== 'system') return false;
+    } else {
+      return false;
+    }
+    return true;
+  });
 
   const maintenanceNavGroups = [
     {
@@ -798,69 +1238,7 @@ export default function App() {
       )}
 
       {/* EDIT USER / PASSWORD MODAL */}
-      {editUserModal.isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md">
-            <h3 className="text-lg font-bold text-slate-800 mb-4">{currentUser.role === 'Admin' ? 'Edit Data Pengguna' : 'Ganti Password'}</h3>
-            
-            <form onSubmit={handleUpdateUser} className="space-y-4">
-              {currentUser.role === 'Admin' && (
-                <>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap</label>
-                    <input type="text" value={editUserModal.name} onChange={e => setEditUserModal({...editUserModal, name: e.target.value})} className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Email</label>
-                    <input type="email" value={editUserModal.email} onChange={e => setEditUserModal({...editUserModal, email: e.target.value})} className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" required />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">Role</label>
-                    <select value={editUserModal.role} onChange={e => setEditUserModal({...editUserModal, role: e.target.value})} className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
-                      <option value="Admin">Admin</option>
-                      <option value="Editor">Editor</option>
-                      <option value="Viewer">Viewer</option>
-                    </select>
-                  </div>
-                  
-                  <div className="pt-2">
-                    <label className="block text-xs font-bold text-slate-600 mb-2 border-b border-slate-100 pb-1">Hak Akses Modul</label>
-                    <div className="flex gap-4">
-                      <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
-                        <input type="checkbox" checked={editUserModal.accessProject ?? true} onChange={e => setEditUserModal({...editUserModal, accessProject: e.target.checked})} className="accent-blue-600 w-3.5 h-3.5" />
-                        Project Mgt
-                      </label>
-                      <label className="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
-                        <input type="checkbox" checked={editUserModal.accessMaintenance ?? true} onChange={e => setEditUserModal({...editUserModal, accessMaintenance: e.target.checked})} className="accent-blue-600 w-3.5 h-3.5" />
-                        Maintenance
-                      </label>
-                    </div>
-                  </div>
-                </>
-              )}
-              
-              <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">
-                  {currentUser.role === 'Admin' ? 'Password Baru (Kosongkan jika tidak diubah)' : 'Password Baru'}
-                </label>
-                <input 
-                  type="password" 
-                  value={editUserModal.newPassword} 
-                  onChange={e => setEditUserModal({...editUserModal, newPassword: e.target.value})} 
-                  className="w-full p-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" 
-                  placeholder="Masukkan password baru..." 
-                  required={currentUser.role !== 'Admin'} 
-                />
-              </div>
-              
-              <div className="flex justify-end gap-3 mt-6 pt-2 border-t border-slate-100">
-                <button type="button" onClick={() => setEditUserModal({ isOpen: false, id: null, name: '', email: '', role: '', newPassword: '', accessProject: true, accessMaintenance: true })} className="px-4 py-2 text-slate-500 font-medium hover:bg-slate-100 rounded-lg">Batal</button>
-                <button type="submit" className="px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700">Simpan Perubahan</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {editUserModalElement}
 
       {/* HISTORY MODAL */}
       {historyModal.isOpen && (
@@ -900,22 +1278,28 @@ export default function App() {
       {/* SIDEBAR DENGAN KONDISI MOBILE RESPONSIVE */}
       <aside className={`fixed inset-y-0 left-0 transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} lg:relative lg:translate-x-0 transition-transform duration-300 w-64 bg-[#111827] text-white flex flex-col shadow-xl z-50 shrink-0 overflow-y-auto overflow-x-hidden`}>
         <div className="p-6 mb-4 flex justify-between items-center shrink-0">
-          <h1 className="text-2xl font-bold tracking-wider text-green-400">CAZ<span className="text-white">TRACK</span></h1>
+          {canSwitchWorkspace || selectedWorkspace === 'system' ? (
+            <button
+              type="button"
+              onClick={handleBackToWorkspaceSelector}
+              className="text-2xl font-bold tracking-wider text-green-400 hover:opacity-85 transition-opacity cursor-pointer"
+              title="Kembali ke Pilih Ruang Kerja"
+            >
+              CAZ<span className="text-white">TRACK</span>
+            </button>
+          ) : (
+            <h1 className="text-2xl font-bold tracking-wider text-green-400">CAZ<span className="text-white">TRACK</span></h1>
+          )}
           <button onClick={() => setIsMobileMenuOpen(false)} className="lg:hidden text-slate-400 hover:text-white">
             <X className="w-6 h-6" />
           </button>
         </div>
         
         <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-3">
-          {navItems.filter(i => {
-            if (i.allowedRoles && !i.allowedRoles.includes(currentUser.role)) return false;
-            if (i.module === 'project' && currentUser.accessProject === false) return false;
-            if (i.module === 'maintenance' && currentUser.accessMaintenance === false) return false;
-            return true;
-          }).map((item) => (
+          {visibleNavItems.map((item) => (
             <React.Fragment key={item.id}>
               {item.section && <p className="px-4 pt-4 pb-1 text-[9px] font-bold tracking-[0.16em] text-slate-500">{item.section}</p>}
-              <button onClick={() => { setActiveTab(item.id); setFormDraft(null); setIsMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 text-left ${activeTab === item.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}>
+              <button onClick={() => { setActiveTab(item.id); setFormDraft(null); setIsMobileMenuOpen(false); }} className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 text-left cursor-pointer ${activeTab === item.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}>
                 <item.icon className="w-5 h-5 shrink-0" /> <span className="font-medium text-xs md:text-sm text-left truncate">{item.id === 'maintenance-reports' ? 'Maintenance Reports' : item.label}</span>
               </button>
               {item.id === 'maintenance-overview' && maintenanceNavGroups.map((group) => {
@@ -926,7 +1310,7 @@ export default function App() {
                     <button
                       onClick={() => setExpandedMaintenanceGroups(old => old.includes(group.id) ? old.filter(id => id !== group.id) : [...old, group.id])}
                       aria-expanded={isExpanded}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-left text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-left text-slate-300 hover:bg-slate-800 hover:text-white transition-colors cursor-pointer"
                     >
                       <GroupIcon className="w-5 h-5 shrink-0 text-slate-400" />
                       <span className="flex-1 text-xs font-semibold">{group.label}</span>
@@ -938,7 +1322,7 @@ export default function App() {
                           <button
                             key={child.id}
                             onClick={() => { setActiveTab(child.id); setFormDraft(null); setIsMobileMenuOpen(false); }}
-                            className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors ${activeTab === child.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
+                            className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors cursor-pointer ${activeTab === child.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}`}
                           >
                             <child.icon className="w-4 h-4 shrink-0" />
                             <span className="text-[11px] font-medium">{child.label}</span>
@@ -952,8 +1336,8 @@ export default function App() {
             </React.Fragment>
           ))}
         </nav>
-        <div className="p-4 border-t border-slate-800 shrink-0 bg-[#111827] sticky bottom-0">
-          <div className="flex items-center justify-between gap-3 mb-4 px-2">
+        <div className="p-4 border-t border-slate-800 shrink-0 bg-[#111827] sticky bottom-0 space-y-1">
+          <div className="flex items-center justify-between gap-3 mb-3 px-2">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold">{currentUser?.name.charAt(0)}</div>
               <div className="text-left">
@@ -963,13 +1347,22 @@ export default function App() {
             </div>
             <button 
               onClick={() => setEditUserModal({ isOpen: true, id: currentUser.id, name: currentUser.name, email: currentUser.email, role: currentUser.role, newPassword: '', accessProject: currentUser.accessProject ?? true, accessMaintenance: currentUser.accessMaintenance ?? true })} 
-              className="text-slate-400 hover:text-blue-400 transition-colors p-1" 
+              className="text-slate-400 hover:text-blue-400 transition-colors p-1 cursor-pointer" 
               title={currentUser.role === 'Admin' ? 'Edit Profile' : 'Ganti Password'}
             >
               <Edit2 className="w-4 h-4" />
             </button>
           </div>
-          <button onClick={handleLogout} className="w-full flex items-center gap-2 px-4 py-2 text-red-400 hover:bg-slate-800 rounded-lg"><LogOut className="w-4 h-4" /> Keluar</button>
+          {(canSwitchWorkspace || selectedWorkspace === 'system') && (
+            <button
+              type="button"
+              onClick={handleBackToWorkspaceSelector}
+              className="w-full flex items-center gap-2 px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+            >
+              <LayoutGrid className="w-4 h-4 shrink-0" /> Ganti Ruang Kerja
+            </button>
+          )}
+          <button onClick={handleLogout} className="w-full flex items-center gap-2 px-4 py-2 text-red-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"><LogOut className="w-4 h-4 shrink-0" /> Keluar</button>
         </div>
       </aside>
 
@@ -977,7 +1370,15 @@ export default function App() {
       <main className="flex-1 flex flex-col min-h-screen lg:h-[100dvh] lg:overflow-hidden relative z-10 bg-slate-50 w-full min-w-0">
         
         {activeTab.startsWith('maintenance-') || activeTab.startsWith('master-') ? (
-          <MaintenanceModule activeTab={activeTab} db={db} appId={appId} firebaseApp={app} currentUser={currentUser} locations={locations} />
+          <div className="flex flex-col flex-1 lg:min-h-0 overflow-hidden">
+            <div className="lg:hidden flex items-center gap-3 p-4 pb-0 shrink-0">
+              <button onClick={() => setIsMobileMenuOpen(true)} className="p-2 bg-white text-slate-600 rounded-lg shadow-sm border border-slate-200 hover:bg-slate-50 shrink-0">
+                <Menu className="w-5 h-5" />
+              </button>
+              <span className="font-bold text-slate-800 text-base truncate">Maintenance Management</span>
+            </div>
+            <MaintenanceModule activeTab={activeTab} db={db} appId={appId} firebaseApp={app} currentUser={currentUser} locations={locations} />
+          </div>
         ) : (
           <div className="flex flex-col flex-1 lg:min-h-0 p-4 lg:p-8 lg:overflow-hidden">
             
@@ -991,7 +1392,9 @@ export default function App() {
                   <h2 className="text-xl lg:text-3xl font-bold text-slate-800 leading-tight">
                     {activeTab === 'dashboard' ? 'Dashboard Project SPKLU' : activeTab === 'update' ? 'Update Progress SPKLU' : activeTab === 'calendar' ? 'Kalender Penjadwalan' : 'Pengaturan Sistem'}
                   </h2>
-                  <p className="text-xs lg:text-sm text-slate-500 mt-1 hidden sm:block">Pantau progres deployment titik charging station.</p>
+                  <p className="text-xs lg:text-sm text-slate-500 mt-1 hidden sm:block">
+                    {activeTab === 'settings' ? 'Kelola pengguna, role, dan hak akses modul CAZTRACK.' : 'Pantau progres deployment titik charging station.'}
+                  </p>
                 </div>
               </div>
               
@@ -1010,11 +1413,11 @@ export default function App() {
                   
                   {activeTab === 'dashboard' && (
                     <div className="flex gap-2 w-full sm:w-auto">
-                      <button onClick={() => setIsFilterModalOpen(true)} className="flex-1 sm:flex-none justify-center items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 bg-white border border-slate-200 rounded-full text-slate-600 font-bold hover:bg-slate-50 transition-colors shadow-sm flex text-xs md:text-sm">
+                      <button onClick={() => setIsFilterModalOpen(true)} className="flex-1 sm:flex-none justify-center items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 bg-white border border-slate-200 rounded-full text-slate-600 font-bold hover:bg-slate-50 transition-colors shadow-sm flex text-xs md:text-sm cursor-pointer">
                         <FilterIcon className="w-4 h-4" /> Filter
                         {activeFilterCount > 0 && <span className="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full ml-1">{activeFilterCount}</span>}
                       </button>
-                      <button onClick={handleExportExcel} className="flex-1 sm:flex-none justify-center items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 bg-green-50 border border-green-200 rounded-full text-green-700 font-bold hover:bg-green-100 transition-colors shadow-sm flex text-xs md:text-sm">
+                      <button onClick={handleExportExcel} className="flex-1 sm:flex-none justify-center items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 bg-green-50 border border-green-200 rounded-full text-green-700 font-bold hover:bg-green-100 transition-colors shadow-sm flex text-xs md:text-sm cursor-pointer">
                         <Download className="w-4 h-4" /> Export
                       </button>
                     </div>
@@ -1135,7 +1538,7 @@ export default function App() {
                             <td className="py-2 px-2 md:py-4 md:px-4 text-slate-500 min-w-[150px] md:min-w-[200px] max-w-[250px] align-top"><p className="whitespace-normal break-words">{item.keterangan}</p></td>
                             
                             <td className="py-2 px-2 md:py-4 md:px-4 text-center lg:sticky lg:right-0 z-20 lg:z-40 bg-white group-hover:bg-slate-50 border-l border-slate-100 shadow-[-8px_0_10px_-5px_rgba(0,0,0,0.05)] transition-colors align-top">
-                               <button onClick={() => setHistoryModal({ isOpen: true, location: item })} className="p-1.5 md:p-2 text-blue-500 hover:bg-blue-100 rounded-full transition-colors mt-0.5 md:mt-1" title="Lihat History Audit Trail">
+                               <button onClick={() => setHistoryModal({ isOpen: true, location: item })} className="p-1.5 md:p-2 text-blue-500 hover:bg-blue-100 rounded-full transition-colors mt-0.5 md:mt-1 cursor-pointer" title="Lihat History Audit Trail">
                                  <Info className="w-4 h-4 md:w-5 md:h-5" />
                                </button>
                             </td>
@@ -1174,7 +1577,7 @@ export default function App() {
                       </span>
                       
                       <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg p-1">
-                        <button onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors">
+                        <button onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors cursor-pointer">
                           <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
                         </button>
                         <div className="flex items-center px-1 gap-1">
@@ -1182,13 +1585,13 @@ export default function App() {
                             <button 
                               key={page}
                               onClick={() => setCurrentPage(page)}
-                              className={`w-6 h-6 md:w-8 md:h-8 rounded-md text-[10px] md:text-xs font-bold transition-colors ${currentPage === page ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-blue-100'}`}
+                              className={`w-6 h-6 md:w-8 md:h-8 rounded-md text-[10px] md:text-xs font-bold transition-colors cursor-pointer ${currentPage === page ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-blue-100'}`}
                             >
                               {page}
                             </button>
                           ))}
                         </div>
-                        <button onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage === totalPages} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors">
+                        <button onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage === totalPages} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors cursor-pointer">
                           <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
                         </button>
                       </div>
@@ -1204,7 +1607,7 @@ export default function App() {
                  {!formDraft && (
                    <>
                      <div className="flex justify-end mb-4 shrink-0">
-                       <button onClick={handleOpenAddForm} className="flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 shadow-sm transition-colors text-sm">
+                       <button onClick={handleOpenAddForm} className="flex w-full sm:w-auto justify-center items-center gap-2 px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 shadow-sm transition-colors text-sm cursor-pointer">
                          <Plus className="w-4 h-4" /> Tambah Lokasi
                        </button>
                      </div>
@@ -1279,8 +1682,8 @@ export default function App() {
                                  
                                  <td className="py-2 px-2 md:py-3 md:px-3 text-center lg:sticky lg:right-0 z-20 lg:z-40 bg-white group-hover:bg-slate-50 border-l border-slate-200 shadow-[-8px_0_10px_-5px_rgba(0,0,0,0.05)] transition-colors align-middle">
                                    <div className="flex gap-1 md:gap-2 justify-center items-center h-full">
-                                     <button onClick={() => handleOpenEditForm(item)} className="px-2 py-1 md:px-4 md:py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded font-bold flex items-center gap-1 transition-colors text-[9px] md:text-[10px]" title="Edit Lokasi"><Edit2 className="w-3 h-3 md:w-4 md:h-4" /> <span className="hidden sm:inline">Edit</span></button>
-                                     <button onClick={() => handleDeleteLocation(item.id)} className="p-1 md:p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors" title="Hapus Lokasi"><Trash2 className="w-3 h-3 md:w-4 md:h-4" /></button>
+                                     <button onClick={() => handleOpenEditForm(item)} className="px-2 py-1 md:px-4 md:py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded font-bold flex items-center gap-1 transition-colors text-[9px] md:text-[10px] cursor-pointer" title="Edit Lokasi"><Edit2 className="w-3 h-3 md:w-4 md:h-4" /> <span className="hidden sm:inline">Edit</span></button>
+                                     <button onClick={() => handleDeleteLocation(item.id)} className="p-1 md:p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors cursor-pointer" title="Hapus Lokasi"><Trash2 className="w-3 h-3 md:w-4 md:h-4" /></button>
                                    </div>
                                  </td>
                                </tr>
@@ -1318,7 +1721,7 @@ export default function App() {
                            </span>
                            
                            <div className="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg p-1">
-                             <button onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors">
+                             <button onClick={() => setCurrentPage(currentPage - 1)} disabled={currentPage === 1} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors cursor-pointer">
                                <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />
                              </button>
                              <div className="flex items-center px-1 gap-1">
@@ -1326,13 +1729,13 @@ export default function App() {
                                  <button 
                                    key={page}
                                    onClick={() => setCurrentPage(page)}
-                                   className={`w-6 h-6 md:w-8 md:h-8 rounded-md text-[10px] md:text-xs font-bold transition-colors ${currentPage === page ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-blue-100'}`}
+                                   className={`w-6 h-6 md:w-8 md:h-8 rounded-md text-[10px] md:text-xs font-bold transition-colors cursor-pointer ${currentPage === page ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-blue-100'}`}
                                  >
                                    {page}
                                  </button>
                                ))}
                              </div>
-                             <button onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage === totalPages} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors">
+                             <button onClick={() => setCurrentPage(currentPage + 1)} disabled={currentPage === totalPages} className="p-1 md:p-1.5 text-slate-400 hover:text-blue-600 disabled:opacity-50 disabled:hover:text-slate-400 transition-colors cursor-pointer">
                                <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
                              </button>
                            </div>
@@ -1346,15 +1749,15 @@ export default function App() {
                    <div className="bg-white rounded-xl shadow-sm border border-slate-100 flex flex-col flex-1 overflow-hidden relative w-full">
                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 md:p-6 border-b border-slate-100 bg-white z-20 shrink-0 shadow-sm">
                        <div className="flex items-center gap-3 md:gap-4 w-full sm:w-auto">
-                         <button onClick={() => setFormDraft(null)} className="p-1.5 md:p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full transition-colors" title="Kembali"><ChevronLeft className="w-5 h-5"/></button>
+                         <button onClick={() => setFormDraft(null)} className="p-1.5 md:p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full transition-colors cursor-pointer" title="Kembali"><ChevronLeft className="w-5 h-5"/></button>
                          <div>
                             <h3 className="text-lg md:text-xl font-bold text-slate-800">{formDraft.isNew ? 'Tambah Lokasi Baru' : 'Edit Progress Lokasi'}</h3>
                             <p className="text-[10px] md:text-xs text-slate-500 mt-1 hidden sm:block">{formDraft.isNew ? 'Isi data awal lokasi baru' : `Update progres pengerjaan untuk ${formDraft.lokasi}`}</p>
                          </div>
                        </div>
                        <div className="flex gap-2 w-full sm:w-auto">
-                         <button onClick={() => setFormDraft(null)} className="flex-1 sm:flex-none px-4 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg transition-colors text-xs md:text-sm">Batal</button>
-                         <button onClick={handleSaveForm} className="flex-1 sm:flex-none justify-center px-4 md:px-5 py-2 bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg flex items-center gap-2 shadow-sm transition-colors text-xs md:text-sm"><Save className="w-4 h-4"/> Simpan</button>
+                         <button onClick={() => setFormDraft(null)} className="flex-1 sm:flex-none px-4 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg transition-colors text-xs md:text-sm cursor-pointer">Batal</button>
+                         <button onClick={handleSaveForm} className="flex-1 sm:flex-none justify-center px-4 md:px-5 py-2 bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg flex items-center gap-2 shadow-sm transition-colors text-xs md:text-sm cursor-pointer"><Save className="w-4 h-4"/> Simpan</button>
                        </div>
                      </div>
 
@@ -1404,11 +1807,11 @@ export default function App() {
                                         </select>
                                         <div className="flex gap-1.5 w-full sm:w-auto">
                                           <input type="number" placeholder="Qty" value={chg.jumlah || ''} onChange={e => handleDraftArrayUpdate('chargers', idx, 'jumlah', parseInt(e.target.value) || 0)} className="w-16 p-1.5 border border-slate-300 rounded outline-none focus:border-blue-500 text-[11px] bg-white flex-1" />
-                                          <button onClick={() => handleDraftArrayRemove('chargers', idx)} className="text-slate-400 hover:text-red-500 p-1.5 rounded transition-colors bg-white border border-slate-300 shrink-0"><Trash2 className="w-3.5 h-3.5" /></button>
+                                          <button onClick={() => handleDraftArrayRemove('chargers', idx)} className="text-slate-400 hover:text-red-500 p-1.5 rounded transition-colors bg-white border border-slate-300 shrink-0 cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
                                         </div>
                                       </div>
                                     ))}
-                                    <button onClick={() => handleDraftArrayAdd('chargers', {jenis: '', brand: '', jumlah: 1})} className="text-[11px] font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full mt-2"><Plus className="w-3 h-3"/> Tambah Mesin Charger</button>
+                                    <button onClick={() => handleDraftArrayAdd('chargers', {jenis: '', brand: '', jumlah: 1})} className="text-[11px] font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full mt-2 cursor-pointer"><Plus className="w-3 h-3"/> Tambah Mesin Charger</button>
                                   </div>
                                </div>
 
@@ -1418,10 +1821,10 @@ export default function App() {
                                     {(formDraft.pics || []).map((pic, idx) => (
                                       <div key={idx} className="flex gap-1.5 items-center">
                                         <input type="text" placeholder="Nama PIC..." value={pic || ''} onChange={e => handleDraftArrayUpdateString('pics', idx, e.target.value)} className="flex-1 p-2 border border-slate-300 rounded outline-none focus:border-blue-500 text-xs bg-white" />
-                                        <button onClick={() => handleDraftArrayRemove('pics', idx)} className="text-slate-400 hover:text-red-500 p-2 rounded transition-colors bg-white border border-slate-300"><Trash2 className="w-4 h-4" /></button>
+                                        <button onClick={() => handleDraftArrayRemove('pics', idx)} className="text-slate-400 hover:text-red-500 p-2 rounded transition-colors bg-white border border-slate-300 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                                       </div>
                                     ))}
-                                    <button onClick={() => handleDraftArrayAdd('pics', '')} className="text-[11px] font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full"><Plus className="w-3 h-3"/> Tambah PIC Baru</button>
+                                    <button onClick={() => handleDraftArrayAdd('pics', '')} className="text-[11px] font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full cursor-pointer"><Plus className="w-3 h-3"/> Tambah PIC Baru</button>
                                   </div>
                                </div>
                             </div>
@@ -1468,8 +1871,8 @@ export default function App() {
                               </td>
                               <td className="py-3 px-4 md:px-5 text-center">
                                  <div className="flex items-center justify-center gap-3">
-                                   <button onClick={() => setEditUserModal({ isOpen: true, id: u.id, name: u.name, email: u.email, role: u.role, newPassword: '', accessProject: u.accessProject ?? true, accessMaintenance: u.accessMaintenance ?? true })} className="text-slate-400 hover:text-blue-500" title="Edit Pengguna"><Edit2 className="w-4 h-4" /></button>
-                                   <button onClick={() => handleDeleteUser(u.id)} className="text-slate-400 hover:text-red-500" title="Hapus"><Trash2 className="w-4 h-4" /></button>
+                                   <button onClick={() => setEditUserModal({ isOpen: true, id: u.id, name: u.name, email: u.email, role: u.role, newPassword: '', accessProject: u.accessProject ?? true, accessMaintenance: u.accessMaintenance ?? true })} className="text-slate-400 hover:text-blue-500 cursor-pointer" title="Edit Pengguna"><Edit2 className="w-4 h-4" /></button>
+                                   <button onClick={() => handleDeleteUser(u.id)} className="text-slate-400 hover:text-red-500 cursor-pointer" title="Hapus"><Trash2 className="w-4 h-4" /></button>
                                  </div>
                               </td>
                             </tr>
@@ -1517,7 +1920,7 @@ export default function App() {
                           </div>
                         </div>
 
-                        <button type="submit" className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors text-sm mt-2">Simpan Pengguna</button>
+                        <button type="submit" className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors text-sm mt-2 cursor-pointer">Simpan Pengguna</button>
                       </form>
                     </div>
                   </div>
@@ -1540,8 +1943,8 @@ export default function App() {
                          Jadwal {monthNames[month]} {year}
                        </h3>
                        <div className="flex gap-2">
-                         <button onClick={handlePrevMonth} className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded transition-colors" title="Bulan Sebelumnya"><ChevronLeft className="w-5 h-5" /></button>
-                         <button onClick={handleNextMonth} className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded transition-colors" title="Bulan Selanjutnya"><ChevronRight className="w-5 h-5" /></button>
+                         <button onClick={handlePrevMonth} className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded transition-colors cursor-pointer" title="Bulan Sebelumnya"><ChevronLeft className="w-5 h-5" /></button>
+                         <button onClick={handleNextMonth} className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded transition-colors cursor-pointer" title="Bulan Selanjutnya"><ChevronRight className="w-5 h-5" /></button>
                        </div>
                      </div>
 
@@ -1690,7 +2093,7 @@ function ChecklistBadge({ status, checklist, type }) {
     if (window.innerWidth < 1024) {
       setIsOpen(!isOpen);
     }
-  }
+  };
 
   return (
     <div 
@@ -1984,10 +2387,10 @@ function FormEditableStatus({ draft, stage, updateDraftField }) {
                        const newLinks = [...links];
                        newLinks.splice(idx, 1);
                        updateDraftField(linksField, newLinks);
-                     }} className="text-slate-400 hover:text-red-500 transition-colors p-1.5 md:p-2 bg-white border border-slate-200 rounded"><Trash2 className="w-4 h-4"/></button>
+                     }} className="text-slate-400 hover:text-red-500 transition-colors p-1.5 md:p-2 bg-white border border-slate-200 rounded cursor-pointer"><Trash2 className="w-4 h-4"/></button>
                    </div>
                  ))}
-                 <button onClick={() => updateDraftField(linksField, [...links, ''])} className="text-[10px] md:text-xs font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full mt-2"><Plus className="w-3.5 h-3.5"/> Tambah Thumbnail File</button>
+                 <button onClick={() => updateDraftField(linksField, [...links, ''])} className="text-[10px] md:text-xs font-bold bg-blue-100 text-blue-700 px-3 py-2 rounded flex items-center justify-center gap-1 hover:bg-blue-200 transition-colors w-full mt-2 cursor-pointer"><Plus className="w-3.5 h-3.5"/> Tambah Thumbnail File</button>
                </div>
             </div>
           </div>
